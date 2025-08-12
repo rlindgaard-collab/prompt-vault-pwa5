@@ -56,8 +56,8 @@ export default function App() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const html = await res.text();
       const items = new Map();
-      const regex1 = /gid=(\\d+)[^>]*?>\\s*<span[^>]*class="sheet-button-name"[^>]*>([^<]+)<\\/span>/gi;
-      const regex2 = /data-gid="(\\d+)".*?>([^<]+)<\\/a>/gi;
+      const regex1 = /gid=(\d+)[^>]*?>\s*<span[^>]*class="sheet-button-name"[^>]*>([^<]+)<\/span>/gi;
+      const regex2 = /data-gid="(\d+)".*?>([^<]+)<\/a>/gi;
       let m;
       while ((m = regex1.exec(html)) !== null) { items.set(m[1], m[2].trim()); }
       while ((m = regex2.exec(html)) !== null) { if (!items.has(m[1])) items.set(m[1], m[2].trim()); }
